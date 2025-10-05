@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MCM Stocks — Trade History</title>
+  <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700" rel="stylesheet" />
+  <link rel="stylesheet" href="./main.css" />
+  <script src="./main.js"></script>
+  <style>
+    .tbl { width:100%; border-collapse: collapse; }
+    .tbl th, .tbl td { padding:10px; border-bottom:1px solid var(--gray); text-align:left; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .badge { border:1px solid var(--gray); border-radius:999px; padding:4px 8px; display:inline-block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="font-weight:700">MCM Stocks</div>
+    <nav>
+      <ul>
+        <li><a href="index.html" data-top="index.html">Home</a></li>
+        <li><a href="trade.html" data-top="trade.html">Trade</a></li>
+        <li><a href="cash.html" data-top="cash.html">Cash</a></li>
+        <li><a href="login.html" data-top="login.html">Login</a></li>
+        <li><a href="register.html" data-top="register.html">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="dashboard">
+    <aside class="sidebar">
+      <div class="group">
+        <div class="group-title">Main</div>
+        <ul>
+          <li><a href="index.html" data-route="index.html">Overview</a></li>
+          <li><a href="portfolio.html" data-route="portfolio.html">Portfolio</a></li>
+          <li><a href="trade.html" data-route="trade.html">Trading</a></li>
+          <li><a href="cash.html" data-route="cash.html">Cash</a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <div class="group-title">Activity</div>
+        <ul>
+          <li><a href="trade-history.html" class="active" data-route="trade-history.html">Trade History</a></li>
+          <li><a href="profile.html" data-route="profile.html">Profile</a></li>
+          <li><a href="settings.html" data-route="settings.html">Settings</a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <div class="group-title">Quick</div>
+        <ul>
+          <li><a href="trade.html?sell=1" data-route="trade.html">Sell Stock</a></li>
+          <li><a href="portfolio.html" data-route="portfolio.html">View Portfolio</a></li>
+          <li><a href="research.html" data-route="research.html">Market Research</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <section>
+      <div class="card">
+        <h1 style="margin-top:0;">Trade History</h1>
+        <p class="muted">Completed and pending trades.</p>
+        <table class="tbl" style="margin-top:12px;">
+          <thead>
+            <tr><th>Time</th><th>Side</th><th>Symbol</th><th>Qty</th><th>Type</th><th>Status</th></tr>
+          </thead>
+          <tbody id="hist-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="content"><p class="muted">© 2025 MCM Stocks</p></footer>
+
+  <script>
+   // (function guard(){ const {token}=(window.AuthAPI&&AuthAPI.loadAuth())||{token:''}; if(!token) location.replace('login.html'); })();
+   // (function highlight(){
+      //const p = location.pathname.split('/').pop() || 'trade-history.html';
+      //document.querySelectorAll('.sidebar a[data-route]').forEach(a=>a.classList.toggle('active', a.getAttribute('data-route')===p));
+     // document.querySelectorAll('header nav a[data-top]').forEach(a=>a.classList.toggle('active', a.getAttribute('data-top')===p));
+   // })();
+
+    // demo rows (replace with API)
+    const rows = [
+      {time:'2025-09-24 14:22', side:'BUY',  sym:'AAPL', qty:50, type:'Market', status:'Filled'},
+      {time:'2025-09-24 11:10', side:'SELL', sym:'TSLA', qty:10, type:'Limit',  status:'Submitted'}
+    ];
+    const tb = document.getElementById('hist-body');
+    rows.forEach(r=>{
+      const tr=document.createElement('tr');
+      tr.innerHTML = `<td>${r.time}</td><td>${r.side}</td><td class="mono">${r.sym}</td><td>${r.qty}</td><td>${r.type}</td><td>${r.status}</td>`;
+      tb.appendChild(tr);
+    });
+  </script>
+</body>
+</html>

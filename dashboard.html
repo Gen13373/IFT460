@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,minimal-ui" />
+  <title>MCM Stocks — Dashboard</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700" rel="stylesheet" />
+  <link href="https://unpkg.com/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+  <script src="https://unpkg.com/vue@3.2.34/dist/vue.global.js"></script>
+
+  <link rel="stylesheet" href="./main.css" />
+  <script src="./main.js"></script> <!-- your AuthAPI -->
+</head>
+<body>
+  <div id="app">
+   <header>
+    <div style="font-weight:700">MCM Stocks</div>
+    <nav>
+      <ul>
+        <li><a href="index.html" data-top="index.html">Home</a></li>
+        <li><a href="trade.html" data-top="trade.html">Trade</a></li>
+        <li><a href="cash.html" class="active" data-top="cash.html">Cash</a></li>
+        <li><a href="login.html" data-top="login.html">Login</a></li>
+        <li><a href="register.html" data-top="register.html">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+    <main>
+      <!-- HOME -->
+      <section v-if="page==='home'">
+        <div class="content">
+          <div class="card">
+            <h1>Welcome<span v-if="profileName">, {{ profileName }}</span>!</h1>
+            <p class="muted">This is your dashboard. Build your portfolio UI here.</p>
+            <div style="margin-top:12px">
+              <button class="button" @click="changePage('trade')"><i class="fa fa-line-chart"></i> Go to Trade</button>
+              <button class="button" @click="changePage('cash')" style="margin-left:8px"><i class="fa fa-money"></i> Go to Cash</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRADE -->
+      <section v-if="page==='trade'">
+        <div class="content">
+          <div class="card">
+            <h2>Trade</h2>
+            <p class="muted">Placeholder for Trade & Transaction UI.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CASH -->
+      <section v-if="page==='cash'">
+        <div class="content">
+          <div class="card">
+            <h2>Cash Management</h2>
+            <p class="muted">Placeholder for deposit/withdraw UI.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="content" style="padding-bottom:32px;">
+      <p class="muted">© 2025 MCM Stocks</p>
+    </footer>
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          page: 'home',
+          profileName: ''
+        };
+      },
+      methods: {
+        changePage(next) {
+          this.page = next;
+          localStorage.setItem('lastPage', this.page);
+        },
+        logout() {
+          AuthAPI.clearAuth();
+          window.location.replace('./login.html');
+        }
+      },
+      mounted() {
+        // Require auth to access dashboard
+        const { token, username } = AuthAPI.loadAuth();
+        if (!token) {
+          window.location.replace('./login.html');
+          return;
+        }
+        // Restore last page
+        const last = localStorage.getItem('lastPage') || 'home';
+        this.page = last;
+        this.profileName = username || '';
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>

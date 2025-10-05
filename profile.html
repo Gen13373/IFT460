@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MCM Stocks — Profile</title>
+  <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700" rel="stylesheet" />
+  <link rel="stylesheet" href="./main.css" />
+  <script src="./main.js"></script>
+</head>
+<body>
+  <header>
+    <div style="font-weight:700">MCM Stocks</div>
+    <nav>
+      <ul>
+        <li><a href="index.html" data-top="index.html">Home</a></li>
+        <li><a href="trade.html" data-top="trade.html">Trade</a></li>
+        <li><a href="cash.html" data-top="cash.html">Cash</a></li>
+        <li><a href="login.html" data-top="login.html">Login</a></li>
+        <li><a href="register.html" data-top="register.html">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="dashboard">
+    <aside class="sidebar">
+      <div class="group">
+        <div class="group-title">Main</div>
+        <ul>
+          <li><a href="index.html" data-route="index.html">Overview</a></li>
+          <li><a href="portfolio.html" data-route="portfolio.html">Portfolio</a></li>
+          <li><a href="trade.html" data-route="trade.html">Trading</a></li>
+          <li><a href="cash.html" data-route="cash.html">Cash</a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <div class="group-title">Activity</div>
+        <ul>
+          <li><a href="trade-history.html" data-route="trade-history.html">Trade History</a></li>
+          <li><a href="profile.html" class="active" data-route="profile.html">Profile</a></li>
+          <li><a href="settings.html" data-route="settings.html">Settings</a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <div class="group-title">Quick</div>
+        <ul>
+          <li><a href="trade.html?sell=1" data-route="trade.html">Sell Stock</a></li>
+          <li><a href="portfolio.html" data-route="portfolio.html">View Portfolio</a></li>
+          <li><a href="research.html" data-route="research.html">Market Research</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <section>
+      <div class="card">
+        <h1 style="margin-top:0;">Profile</h1>
+        <p class="muted">User details and preferences.</p>
+
+        <div class="content" style="padding:0;">
+          <label>Display Name</label>
+          <input type="text" id="p_name" placeholder="Your name" />
+
+          <label style="margin-top:10px;">Email</label>
+          <input type="email" id="p_email" placeholder="you@example.com" />
+
+          <label style="margin-top:10px;">Phone</label>
+          <input type="tel" id="p_phone" placeholder="+1 555 123 4567" />
+
+          <button class="button positive" style="margin-top:14px;" id="btnSave">Save</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="content"><p class="muted">© 2025 MCM Stocks</p></footer>
+
+  <script>
+   // (function guard(){ const {token}=(window.AuthAPI&&AuthAPI.loadAuth())||{token:''}; if(!token) location.replace('login.html'); })();
+   // (function highlight(){
+    //  const p = location.pathname.split('/').pop() || 'profile.html';
+   //   document.querySelectorAll('.sidebar a[data-route]').forEach(a=>a.classList.toggle('active', a.getAttribute('data-route')===p));
+    //  document.querySelectorAll('header nav a[data-top]').forEach(a=>a.classList.toggle('active', a.getAttribute('data-top')===p));
+ //   })();
+
+    // demo save
+    document.getElementById('btnSave').addEventListener('click', async ()=>{
+      const payload = {
+        name:  document.getElementById('p_name').value.trim(),
+        email: document.getElementById('p_email').value.trim(),
+        phone: document.getElementById('p_phone').value.trim()
+      };
+      // Example secured call:
+      // const res = await AuthAPI.fetch('/api/v1/profile', { method:'PUT', body: JSON.stringify(payload) });
+      alert('Saved (demo): ' + JSON.stringify(payload, null, 2));
+    });
+  </script>
+</body>
+</html>

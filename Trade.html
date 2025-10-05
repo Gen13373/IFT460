@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MCM Stocks — Trade</title>
+  <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700" rel="stylesheet" />
+  <link rel="stylesheet" href="./main.css" />
+  <script src="main.js"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div style="font-weight:700">MCM Stocks</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="trade.html" class="active">Trade</a></li>
+        <li><a href="cash.html">Cash</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="group">
+        <div class="group-title">Main</div>
+        <ul>
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="trade.html" class="active">Trading</a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <div class="group-title">Activity</div>
+        <ul>
+          <li><a href="trade-history.html">Trade History</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <div class="group-title">Quick</div>
+        <ul>
+          <li><a href="trade.html?sell=1">Sell Stock</a></li>
+          <li><a href="portfolio.html">View Portfolio</a></li>
+          <li><a href="research.html">Market Research</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Page Content -->
+    <section>
+      <div class="card">
+        <h1>Trade Stocks</h1>
+        <p class="muted">Initiate a buy or sell transaction below.</p>
+
+        <form class="auth" style="margin-top:20px;">
+          <label for="ticker">Stock Ticker</label>
+          <input type="text" id="ticker" placeholder="e.g. AAPL" required />
+
+          <label for="quantity">Quantity</label>
+          <input type="number" id="quantity" placeholder="Enter number of shares" required />
+
+          <label for="action">Action</label>
+          <select id="action" required>
+            <option value="">Select Action</option>
+            <option value="buy">Buy</option>
+            <option value="sell">Sell</option>
+          </select>
+
+          <label for="price">Price per Share (USD)</label>
+          <input type="number" id="price" step="0.01" placeholder="Enter price" required />
+
+          <button type="submit" class="button positive" style="margin-top:14px;">
+            Submit Trade
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="content">
+    <p class="muted">© 2025 MCM Stocks</p>
+  </footer>
+
+  <!-- Optional: JS to handle trade form -->
+  <script>
+    document.querySelector("form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const ticker = document.getElementById("ticker").value.toUpperCase();
+      const qty = document.getElementById("quantity").value;
+      const action = document.getElementById("action").value;
+      const price = document.getElementById("price").value;
+      alert(`Trade Submitted:\n${action.toUpperCase()} ${qty} shares of ${ticker} @ $${price}`);
+    });
+  </script>
+</body>
+</html>

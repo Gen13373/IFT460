@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MCM Stocks — Settings</title>
+
+  <!-- Fonts / Icons -->
+  <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700" rel="stylesheet" />
+  <link rel="stylesheet" href="./main.css" />
+  <script src="./main.js"></script>
+  <style>
+    .settings-grid { display: grid; grid-template-columns: 280px 1fr; gap: 16px; }
+    @media (max-width: 960px){ .settings-grid { grid-template-columns: 1fr; } }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    .row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .muted-sm { font-size:12px; color: var(--muted, #8b8b8b); }
+    .switch { position: relative; width: 44px; height: 24px; display:inline-block; }
+    .switch input { display:none; }
+    .slider { position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background:#777; transition:.2s; border-radius:999px; }
+    .slider:before { content:""; position:absolute; height:18px; width:18px; left:3px; top:3px; background:#fff; transition:.2s; border-radius:50%; }
+    input:checked + .slider { background: var(--positive, #16c784); }
+    input:checked + .slider:before { transform: translateX(20px); }
+    .danger { border:1px solid var(--negative, #ea3943); color: var(--negative, #ea3943); }
+    .kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:12px; background: rgba(127,127,127,.15); padding:2px 6px; border-radius:6px; }
+    .pill { border:1px solid rgba(255,255,255,.15); border-radius:999px; padding:4px 10px; font-size:12px; }
+    nav a.active, .sidebar a.active { color: var(--brand, #f0c330); font-weight:700; }
+    .subtle { background: rgba(255,255,255,.04); border-radius:12px; padding:12px; }
+    dialog { border: none; border-radius: 12px; padding: 0; max-width: 420px; width: 100%; }
+    dialog::backdrop { background: rgba(0,0,0,.5); }
+    .modal { padding:16px; }
+    .modal header { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  </style>
+</head>
+<body>
+  <!-- Header / Nav -->
+  <header>
+    <div style="font-weight:700">MCM Stocks</div>
+    <nav>
+      <ul>
+        <li><a href="index.html" data-top="index.html">Home</a></li>
+        <li><a href="trade.html" data-top="trade.html">Trade</a></li>
+        <li><a href="cash.html" data-top="cash.html">Cash</a></li>
+        <li><a href="login.html" data-top="login.html">Login</a></li>
+        <li><a href="register.html" data-top="register.html">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="group">
+        <div class="group-title">Main</div>
+        <ul>
+          <li><a href="index.html" data-route="index.html">Overview</a></li>
+          <li><a href="portfolio.html" data-route="portfolio.html">Portfolio</a></li>
+          <li><a href="trade.html" data-route="trade.html">Trading</a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <div class="group-title">Activity</div>
+        <ul>
+          <li><a href="trade-history.html" data-route="trade-history.html">Trade History</a></li>
+          <li><a href="profile.html" data-route="profile.html">Profile</a></li>
+          <li><a href="settings.html" data-route="settings.html">Settings</a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <div class="group-title">Quick</div>
+        <ul>
+          <li><a href="trade.html?sell=1" data-route="trade.html">Sell Stock</a></li>
+          <li><a href="portfolio.html" data-route="portfolio.html">View Portfolio</a></li>
+          <li><a href="research.html" data-route="research.html">Market Research</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Content -->
+    <section>
+      <div class="card">
+        <h1>Settings</h1>
+        <p class="muted">Manage preferences, notifications, appearance, and account security. (Think of this as your cockpit. With cupholders.)</p>
+      </div>
+
+      <div class="settings-grid">
+        <!-- Left rail: categories -->
+        <div class="card">
+          <h3 style="margin-top:0;">Categories</h3>
+          <ul class="list">
+            <li><a href="#profile">Profile & Preferences</a></li>
+            <li><a href="#notify">Notifications</a></li>
+            <li><a href="#appearance">Appearance</a></li>
+            <li><a href="#security">Security</a></li>
+            <li><a href="#privacy">Privacy & Data</a></li>
+            <li><a href="#integrations">Connected Accounts</a></li>
+            <li><a href="#danger">Danger Zone</a></li>
+          </ul>
+          <p class="muted-sm" style="margin-top:8px;">Settings are saved to your device and can be synced later.</p>
+        </div>
+
+        <!-- Right: panels -->
+        <div class="stack">
+          <!-- Profile -->
+          <div id="profile" class="card">
+            <h2 style="margin-top:0;">Profile & Preferences</h2>
+            <div class="form-grid">
+              <label class="full">
+                <div>Display name</div>
+                <input id="s_name" type="text" placeholder="Your name" />
+              </label>
+              <label>
+                <div>Time zone</div>
+                <select id="s_tz">
+                  <option value="auto">Auto-detect</option>
+                  <option value="America/New_York">America/New_York</option>
+                  <option value="UTC">UTC</option>
+                </select>
+              </label>
+              <label>
+                <div>Default landing page</div>
+                <select id="s_landing">
+                  <option value="index.html">Overview</option>
+                  <option value="portfolio.html">Portfolio</option>
+                  <option value="trade.html">Trading</option>
+                </select>
+              </label>
+              <label class="full">
+                <div>Bio <span class="muted-sm">(optional)</span></div>
+                <textarea id="s_bio" rows="3" placeholder="Short bio..."></textarea>
+              </label>
+            </div>
+            <div class="row" style="margin-top:10px;">
+              <div class="muted-sm">Tip: Press <span class="kbd">G</span> then <span class="kbd">T</span> to jump to Trading.</div>
+              <div>
+                <button class="button" id="btn_profile_reset">Reset</button>
+                <button class="button positive" id="btn_profile_save">Save</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notifications -->
+          <div id="notify" class="card">
+            <h2 style="margin-top:0;">Notifications</h2>
+            <div class="subtle">
+              <div class="row">
+                <div>
+                  <div>Price alerts</div>
+                  <div class="muted-sm">Notify when a symbol moves beyond a threshold.</div>
+                </div>
+                <label class="switch">
+                  <input id="n_price" type="checkbox"><span class="slider"></span>
+                </label>
+              </div>
+            </div>
+            <div class="subtle" style="margin-top:8px;">
+              <div class="row">
+                <div>
+                  <div>Order updates</div>
+                  <div class="muted-sm">Executions, cancels, rejects.</div>
+                </div>
+                <label class="switch">
+                  <input id="n_orders" type="checkbox"><span class="slider"></span>
+                </label>
+              </div>
+            </div>
+            <div class="subtle" style="margin-top:8px;">
+              <div class="row">
+                <div>
+                  <div>News digests</div>
+                  <div class="muted-sm">Daily/weekly market summaries.</div>
+                </div>
+                <label class="switch">
+                  <input id="n_news" type="checkbox"><span class="slider"></span>
+                </label>
+              </div>
+            </div>
+            <div class="row" style="margin-top:10px; justify-content:flex-end;">
+              <button class="button" id="btn_notify_test">Send test</button>
+              <button class="button positive" id="btn_notify_save">Save</button>
+            </div>
+          </div>
+
+          <!-- Appearance -->
+          <div id="appearance" class="card">
+            <h2 style="margin-top:0;">Appearance</h2>
+            <div class="form-grid">
+              <label class="full">
+                <div>Theme</div>
+                <select id="a_theme">
+                  <option value="system">System</option>
+                  <option value="light">Light</option>
+                  <option value="dark">Dark</option>
+                </select>
+              </label>
+              <label>
+                <div>Compact tables</div>
+                <select id="a_density">
+                  <option value="normal">Normal</option>
+                  <option value="compact">Compact</option>
+                </select>
+              </label>
+              <label>
+                <div>Show currency</div>
+                <select id="a_ccy">
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="JOD">JOD</option>
+                </select>
+              </label>
+            </div>
+            <div class="row" style="margin-top:10px; justify-content:flex-end;">
+              <button class="button positive" id="btn_appearance_save">Save</button>
+            </div>
+          </div>
+
+          <!-- Security -->
+          <div id="security" class="card">
+            <h2 style="margin-top:0;">Security</h2>
+            <div class="form-grid">
+              <label>
+                <div>Current password</div>
+                <input id="sec_cur" type="password" placeholder="••••••••" />
+              </label>
+              <label>
+                <div>New password</div>
+                <input id="sec_new" type="password" placeholder="At least 8 chars" />
+              </label>
+              <label class="full">
+                <div>Confirm new password</div>
+                <input id="sec_new2" type="password" placeholder="Repeat new password" />
+              </label>
+            </div>
+            <div class="row" style="margin-top:10px;">
+              <div class="muted-sm">Use a passphrase. Your future self will thank you.</div>
+              <div>
+                <button class="button" id="btn_pw_change">Update Password</button>
+              </div>
+            </div>
+
+            <div class="subtle" style="margin-top:12px;">
+              <div class="row">
+                <div>
+                  <div><strong>Two-Factor Authentication (TOTP)</strong></div>
+                  <div class="muted-sm">Protect logins with an authenticator app.</div>
+                </div>
+                <div class="row" style="gap:8px;">
+                  <span id="twofa_status" class="pill">Disabled</span>
+                  <button class="button" id="btn_2fa_setup">Set up</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Privacy -->
+          <div id="privacy" class="card">
+            <h2 style="margin-top:0;">Privacy & Data</h2>
+            <div class="row">
+              <div>
+                <div>Export my data</div>
+                <div class="muted-sm">Download portfolio & activity as JSON.</div>
+              </div>
+              <button class="button" id="btn_export">Export</button>
+            </div>
+            <div class="row" style="margin-top:10px;">
+              <div>
+                <div>Delete my account</div>
+                <div class="muted-sm">Permanent and irreversible. We’re not mad—just cautious.</div>
+              </div>
+              <button class="button danger" id="btn_delete">Delete</button>
+            </div>
+          </div>
+
+          <!-- Integrations -->
+          <div id="integrations" class="card">
+            <h2 style="margin-top:0;">Connected Accounts</h2>
+            <div class="subtle">
+              <div class="row">
+                <div>
+                  <div>Google</div>
+                  <div class="muted-sm">Sign-in & calendar import (coming soon).</div>
+                </div>
+                <div>
+                  <button class="button" id="btn_g_connect">Connect</button>
+                </div>
+              </div>
+            </div>
+            <div class="subtle" style="margin-top:8px;">
+              <div class="row">
+                <div>
+                  <div>Broker API</div>
+                  <div class="muted-sm">Trade execution & real quotes.</div>
+                </div>
+                <div>
+                  <button class="button" id="btn_broker_connect">Connect</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Danger -->
+          <div id="danger" class="card">
+            <h2 style="margin-top:0; color:var(--negative, #ea3943);">Danger Zone</h2>
+            <p class="muted">Proceed carefully. There’s no Ctrl+Z here.</p>
+            <button class="button danger" id="btn_reset_all">Reset ALL local settings</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="content">
+    <p class="muted">© 2025 MCM Stocks</p>
+  </footer>
+
+  <!-- 2FA Modal -->
+  <dialog id="dlg2fa">
+    <div class="modal">
+      <header>
+        <h3 style="margin:0;">Set up Two-Factor Authentication</h3>
+        <button class="button" onclick="dlg2fa.close()">Close</button>
+      </header>
+      <div>
+        <p class="muted-sm">Scan this mock QR in your authenticator app, then enter the 6-digit code.</p>
+        <div class="subtle" style="text-align:center;">
+          <div style="font-size:12px;">(QR placeholder)</div>
+          <div class="kbd">otpauth://totp/MCM%20Stocks:you?secret=DEMOSECRET&issuer=MCM</div>
+        </div>
+        <label style="display:block; margin-top:8px;">
+          <div>Code</div>
+          <input id="twofa_code" placeholder="123456" />
+        </label>
+        <div class="row" style="margin-top:10px; justify-content:flex-end;">
+          <button class="button positive" id="btn_2fa_enable">Enable</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // --- Guard (optional) ---
+    // const { token } = (window.AuthAPI && AuthAPI.loadAuth()) || { token: '' };
+    // if (!token) location.replace('login.html');
+
+    // --- Highlight active links (top & sidebar) ---
+    (function highlightNav(){
+      const page = location.pathname.split('/').pop() || 'index.html';
+      document.querySelectorAll('header nav a[data-top]').forEach(a=>{
+        a.classList.toggle('active', a.getAttribute('data-top')===page);
+      });
+      document.querySelectorAll('.sidebar a[data-route]').forEach(a=>{
+        a.classList.toggle('active', a.getAttribute('data-route')===page);
+      });
+    })();
+
+    // --- Local storage helpers ---
+    const SKEY = 'mcm.settings';
+    const settings = JSON.parse(localStorage.getItem(SKEY) || '{}');
+    const save = () => localStorage.setItem(SKEY, JSON.stringify(settings));
+
+    // --- Wire inputs <-> settings ---
+    function bindInput(id, key, def){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.value = (settings[key] ?? def ?? '');
+      el.addEventListener('input', ()=>{ settings[key]=el.value; });
+    }
+    function bindCheck(id, key, def){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.checked = Boolean(settings[key] ?? def ?? false);
+      el.addEventListener('change', ()=>{ settings[key]=el.checked; });
+    }
+
+    // Profile
+    bindInput('s_name','name','');
+    bindInput('s_bio','bio','');
+    bindInput('s_tz','tz','auto');
+    bindInput('s_landing','landing','index.html');
+
+    // Notifications
+    bindCheck('n_price','n_price',false);
+    bindCheck('n_orders','n_orders',true);
+    bindCheck('n_news','n_news',false);
+
+    // Appearance
+    bindInput('a_theme','a_theme','system');
+    bindInput('a_density','a_density','normal');
+    bindInput('a_ccy','a_ccy','USD');
+
+    // Apply appearance immediately
+    function applyAppearance(){
+      const theme = settings.a_theme || 'system';
+      document.documentElement.dataset.theme = theme; // your CSS can react to [data-theme]
+      document.documentElement.dataset.density = settings.a_density || 'normal';
+    }
+    applyAppearance();
+
+    // Buttons
+    document.getElementById('btn_profile_save')?.addEventListener('click', ()=>{ save(); toast('Profile saved'); });
+    document.getElementById('btn_profile_reset')?.addEventListener('click', ()=>{
+      ['name','bio','tz','landing'].forEach(k=>delete settings[k]); save(); location.reload();
+    });
+
+    document.getElementById('btn_notify_save')?.addEventListener('click', ()=>{ save(); toast('Notification settings saved'); });
+    document.getElementById('btn_notify_test')?.addEventListener('click', ()=>{
+      toast('Test notification sent (pretend)');
+    });
+
+    document.getElementById('btn_appearance_save')?.addEventListener('click', ()=>{ save(); applyAppearance(); toast('Appearance updated'); });
+
+    // Password change (client-side mock validation)
+    document.getElementById('btn_pw_change')?.addEventListener('click', ()=>{
+      const cur = document.getElementById('sec_cur').value.trim();
+      const n1 = document.getElementById('sec_new').value.trim();
+      const n2 = document.getElementById('sec_new2').value.trim();
+      if(!n1 || n1.length<8) return toast('New password must be at least 8 characters', true);
+      if(n1!==n2) return toast('New passwords do not match', true);
+      // TODO: call backend; for now just success
+      ['sec_cur','sec_new','sec_new2'].forEach(id=>document.getElementById(id).value='');
+      toast('Password updated');
+    });
+
+    // 2FA
+    const dlg2fa = document.getElementById('dlg2fa');
+    document.getElementById('btn_2fa_setup')?.addEventListener('click', ()=> dlg2fa.showModal());
+    document.getElementById('btn_2fa_enable')?.addEventListener('click', ()=>{
+      const code = document.getElementById('twofa_code').value.trim();
+      if(!/^[0-9]{6}$/.test(code)) return toast('Enter a valid 6-digit code', true);
+      settings.twofa = true; save();
+      document.getElementById('twofa_status').textContent = 'Enabled';
+      document.getElementById('twofa_status').style.color = 'var(--positive,#16c784)';
+      dlg2fa.close();
+      toast('Two-Factor enabled');
+    });
+    if(settings.twofa){
+      const s = document.getElementById('twofa_status');
+      if(s){ s.textContent='Enabled'; s.style.color='var(--positive,#16c784)'; }
+    }
+
+    // Privacy
+    document.getElementById('btn_export')?.addEventListener('click', ()=>{
+      const blob = new Blob([JSON.stringify(settings,null,2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'mcm-settings.json'; a.click();
+      URL.revokeObjectURL(url);
+      toast('Export started');
+    });
+    document.getElementById('btn_delete')?.addEventListener('click', ()=>{
+      if(confirm('This will request account deletion. Continue?')) toast('Deletion request submitted');
+    });
+
+    // Integrations (mock)
+    document.getElementById('btn_g_connect')?.addEventListener('click', ()=> toast('Google connected (mock)'));
+    document.getElementById('btn_broker_connect')?.addEventListener('click', ()=> toast('Broker connected (mock)'));
+
+    // Danger
+    document.getElementById('btn_reset_all')?.addEventListener('click', ()=>{
+      if(confirm('Reset ALL local settings?')){ localStorage.removeItem(SKEY); location.reload(); }
+    });
+
+    // tiny toast
+    function toast(msg, err){
+      const t = document.createElement('div');
+      t.textContent = msg;
+      t.style.position='fixed'; t.style.left='50%'; t.style.transform='translateX(-50%)';
+      t.style.bottom='24px'; t.style.padding='10px 14px'; t.style.borderRadius='10px';
+      t.style.background = err ? 'var(--negative,#ea3943)' : 'rgba(0,0,0,.8)';
+      t.style.color='#fff'; t.style.zIndex=9999; t.style.boxShadow='0 6px 24px rgba(0,0,0,.25)';
+      document.body.appendChild(t); setTimeout(()=>t.remove(), 1800);
+    }
+  </script>
+</body>
+</html>

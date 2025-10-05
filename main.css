@@ -1,0 +1,195 @@
+/* ============================
+   🎨 MCM Stock App Styles
+   ============================ */
+
+/* Color Palette */
+:root {
+  --black: #000000;
+  --navy: #14213D;
+  --gold: #FCA311;
+  --gray: #E5E5E5;
+  --white: #FFFFFF;
+}
+
+/* General */
+body {
+  margin: 0;
+  font-family: "Source Sans Pro", system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background: var(--gray);
+  color: var(--black);
+}
+
+/* Header/Nav */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: var(--navy);
+  color: var(--white);
+  border-bottom: 3px solid var(--gold);
+}
+
+header div {
+  font-weight: 700;
+  font-size: 20px;
+}
+
+nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 16px;
+}
+
+/* Top Nav Links */
+nav a {
+  display: block;
+  padding: 6px 12px;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: 0.2s ease-in-out;
+}
+
+nav a:hover,
+nav a.active {
+  background: var(--gold);
+  color: var(--black);
+}
+
+/* Dashboard Layout (Sidebar + Content) */
+.dashboard {
+  display: grid;
+  grid-template-columns: 240px 1fr; /* Sidebar fixed, content grows */
+  gap: 24px;
+  max-width: 1200px;
+  margin: 32px auto;
+  padding: 0 16px;
+}
+
+/* Sidebar */
+.sidebar {
+  background: var(--white);
+  border: 1px solid var(--gray);
+  border-radius: 8px;
+  padding: 16px;
+  height: fit-content; /* keeps it tight to content */
+}
+
+.sidebar .group {
+  margin-bottom: 20px;
+}
+
+.sidebar .group-title {
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: var(--navy);
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 8px 12px;
+  text-decoration: none;
+  color: var(--black);
+  background: var(--white);
+  border: 1px solid var(--gray);
+  border-radius: 6px;
+  transition: 0.2s;
+  font-weight: 600;
+}
+
+.sidebar a:hover {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--black);
+}
+
+.sidebar a.active {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--black);
+}
+
+/* Content */
+.content {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.auth {
+  max-width: 420px;
+  margin: 32px auto;
+}
+
+.auth label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: 600;
+}
+
+.auth input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--gray);
+  border-radius: 6px;
+  background: var(--white);
+}
+
+/* Buttons */
+.button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.button.positive {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.button.positive:hover {
+  background: #e59400; /* darker gold */
+}
+
+/* Utilities */
+.muted {
+  color: #555;
+}
+
+.error {
+  color: #b91c1c;
+  margin-top: 10px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--gray);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: var(--navy);
+  color: var(--white);
+  border-top: 3px solid var(--gold);
+  margin-top: 40px;
+}
